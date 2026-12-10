@@ -7,8 +7,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-SECRET_KEY = os.getenv("SECRET_KEY")
-ALGORITHM = os.getenv("ALGORITHM")
+SECRET_KEY = os.getenv("SECRET_KEY", "local-development-secret-key")
+ALGORITHM = os.getenv("ALGORITHM", "HS256")
 
 def hash_password(password: str) -> str:
     return pwd_context.hash(password)
